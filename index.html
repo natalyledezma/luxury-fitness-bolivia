@@ -1,0 +1,2463 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXURY Fitness — Ropa Deportiva Femenina</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            'lf-green': '#1A7A5E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&family=Great+Vibes&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FAF7F2;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Logo */
+    .logo-luxury {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 0.9;
+    }
+    .logo-fitness {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    /* Product card hover */
+    .product-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card > div:last-child {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-card .size-selector {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card .product-img {
+      transition: transform 0.5s ease, opacity 0.22s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+
+    /* Nav underline */
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: #111;
+      transition: width 0.2s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      animation: marquee 26s linear infinite;
+    }
+
+    /* Color swatch */
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 3px 10px 3px 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #374151;
+      background: white;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .swatch.active {
+      border-color: #111;
+      background: #f9fafb;
+    }
+
+    /* Talla button states */
+    .talla-btn.selected {
+      background: #111 !important;
+      color: white !important;
+      border-color: #111 !important;
+    }
+    .talla-btn.soldout {
+      opacity: 0.3 !important;
+      text-decoration: line-through !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+    }
+    .swatch.swatch-soldout {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .btn-agregar {
+      display: block; width: 100%; margin-top: auto;
+      background: #1A7A5E; color: white;
+      font-size: 9px; font-weight: 900;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 0; border-radius: 8px;
+      border: none; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-agregar:hover { background: #145f4a; }
+    .val-msg {
+      font-size: 9px; color: #ef4444;
+      font-weight: 600; text-align: center; margin-top: 4px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 4px; }
+    .qty-btn {
+      width: 22px; height: 22px;
+      border: 1px solid #e5e7eb; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; line-height: 1;
+      cursor: pointer; color: #374151; background: white;
+      transition: all 0.15s; flex-shrink: 0;
+    }
+    .qty-btn:hover { background: #111; color: white; border-color: #111; }
+    .pieza-btn.selected {
+      background: #111 !important;
+      color: white !important;
+      border-color: #111 !important;
+    }
+    .pieza-btn.soldout {
+      opacity: 0.3 !important;
+      text-decoration: line-through !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+      background: white !important;
+      color: #374151 !important;
+      border-color: #e5e7eb !important;
+    }
+
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      display: inline-block;
+    }
+
+    /* Category active pill */
+    .cat-btn.active {
+      background: #111 !important;
+      color: white !important;
+      border-color: #111 !important;
+    }
+
+    /* WhatsApp float */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5);
+    }
+
+    /* Hidden product cards */
+    .product-card.hidden-card {
+      display: none;
+    }
+
+    /* Category filter snap */
+    .cat-btn {
+      scroll-snap-align: start;
+    }
+
+    /* Price row mobile */
+    .price-row { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; color: #6b7280; margin-bottom: 4px; flex-wrap: wrap; }
+    .price-sep { display: inline; color: #d1d5db; margin: 0 2px; }
+
+    @media (hover: none) {
+      .product-card:hover .product-img {
+        transform: none;
+      }
+    }
+
+    /* ── RESEÑAS CAROUSEL ──────────────────────────────────────────── */
+    #resenas-track {
+      display: flex;
+      overflow-x: scroll;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+      padding: 4px 0 16px;
+      scrollbar-width: none;
+    }
+    #resenas-track::-webkit-scrollbar { display: none; }
+    .resena-card {
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      width: 82vw;
+      max-width: 300px;
+    }
+    @media (min-width: 768px) {
+      .resena-card { width: 280px; }
+    }
+    .resena-media {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: #d1d5db;
+      border-radius: 16px;
+    }
+    .resena-media img,
+    .resena-media iframe {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      border: none;
+    }
+    .resena-dot {
+      height: 6px; border-radius: 999px;
+      background: #d1d5db;
+      transition: width 0.25s ease, background-color 0.25s ease;
+      border: none; padding: 0; cursor: pointer;
+      width: 6px;
+    }
+    .resena-dot.active {
+      width: 20px;
+      background: #1A7A5E;
+    }
+    .resena-nav-btn {
+      position: absolute; top: 42%; transform: translateY(-50%);
+      z-index: 10;
+      width: 38px; height: 38px;
+      background: white; border: 1px solid #e5e7eb;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      transition: all 0.15s;
+      color: #374151;
+    }
+    .resena-nav-btn:hover { background: #111; color: white; border-color: #111; }
+
+    @media (max-width: 767px) {
+      .price-sep { display: none; }
+      .price-row { flex-direction: column; align-items: flex-start; gap: 1px; }
+    }
+
+    /* ── CARRITO ─────────────────────────────────────────────────────── */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+      z-index: 200; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-drawer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      max-height: 90vh;
+      background: #FAF7F2; z-index: 201;
+      display: flex; flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.14);
+      border-radius: 20px 20px 0 0;
+    }
+    .cart-drawer.open { transform: translateY(0); }
+
+    .cart-item-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 0; border-bottom: 1px solid #e5e7eb;
+    }
+    .cart-item-row:last-child { border-bottom: none; }
+
+    /* Sticky ver-pedido bar */
+    #ver-pedido-btn {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 150;
+      padding: 10px 16px 24px;
+      background: linear-gradient(to top, #FAF7F2 65%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #ver-pedido-btn.visible {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    @keyframes badge-pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.4); }
+      100% { transform: scale(1); }
+    }
+    .badge-pop { animation: badge-pop 0.3s ease; }
+
+    /* Cart toast */
+    #cart-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 9999;
+      background: #111;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.28);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #cart-toast.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.22s ease;
+    }
+    #cart-toast.fading {
+      transform: translateX(-50%) translateY(0);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-900 antialiased">
+
+  <div id="cart-toast"></div>
+
+  <!-- ── STICKY VER PEDIDO ── -->
+  <div id="ver-pedido-btn">
+    <button onclick="abrirCarrito()" class="w-full bg-[#111] text-white text-sm font-black uppercase tracking-wide py-4 rounded-2xl flex items-center justify-center gap-2 shadow-xl">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+      </svg>
+      Ver pedido · <span id="ver-pedido-count">0</span>
+    </button>
+  </div>
+
+  <!-- ── OVERLAY CARRITO ── -->
+  <div id="cart-overlay" class="cart-overlay" onclick="cerrarCarrito()"></div>
+
+  <!-- ── DRAWER CARRITO ── -->
+  <div id="cart-drawer" class="cart-drawer">
+    <!-- Drag handle -->
+    <div class="flex justify-center pt-3 pb-1 flex-shrink-0">
+      <div class="w-10 h-1 bg-gray-300 rounded-full"></div>
+    </div>
+    <!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200">
+      <div>
+        <h2 class="text-base font-black uppercase tracking-wide">Mi Carrito</h2>
+        <p id="cart-count-label" class="text-xs text-gray-500 mt-0.5">0 prendas</p>
+      </div>
+      <button onclick="cerrarCarrito()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-500 text-xl leading-none">&times;</button>
+    </div>
+
+    <!-- Items (scrollable) -->
+    <div class="flex-1 overflow-y-auto px-5 py-2">
+      <!-- Estado vacío -->
+      <div id="cart-empty" class="flex flex-col items-center justify-center h-full py-16 text-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <p class="text-sm font-semibold text-gray-400">Tu carrito está vacío</p>
+        <p class="text-xs text-gray-400 mt-1">Elige una talla en cualquier producto para añadirlo</p>
+      </div>
+      <!-- Lista de items -->
+      <div id="cart-items"></div>
+    </div>
+
+    <!-- Footer con botón realizar orden -->
+    <div id="cart-footer" class="hidden px-5 py-4 border-t border-gray-200 bg-white">
+      <div class="flex items-center justify-between mb-3 pb-3 border-b border-gray-100">
+        <span class="text-sm font-semibold text-gray-500">Total estimado</span>
+        <span id="cart-total" class="text-base font-black text-gray-900">—</span>
+      </div>
+      <button onclick="realizarOrden()"
+        class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white text-sm font-black uppercase tracking-wide py-3.5 rounded-2xl transition-colors shadow-md">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Realizar Orden
+      </button>
+      <button onclick="vaciarCarrito()"
+        class="w-full text-center text-xs text-gray-400 hover:text-red-400 transition-colors mt-3 py-1">
+        Vaciar carrito
+      </button>
+    </div>
+  </div>
+
+  <!-- Scroll to top -->
+  <button id="scroll-top-btn" title="Volver arriba"
+    class="opacity-0 pointer-events-none fixed bottom-24 right-6 z-50 bg-white border border-gray-200 text-gray-700 rounded-full w-10 h-10 flex items-center justify-center shadow-md hover:bg-gray-100 transition-all duration-300">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/59178223685" target="_blank" class="wa-float" title="Pedir por WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <!-- ── BARRA ANUNCIO ── -->
+  <div class="bg-[#1A7A5E] text-white text-xs py-2 overflow-hidden whitespace-nowrap">
+    <div class="marquee-track inline-flex gap-14 font-medium tracking-wide">
+      <span>✦ BRILLA CON TU PROPIA FUERZA</span>
+      <span>✦ ENVÍOS A TODA BOLIVIA</span>
+      <span>✦ PEDIDOS POR WHATSAPP: +591 78223685</span>
+      <span>✦ @LUXURYFITNESSBOLIVIA</span>
+      <span>✦ BRILLA CON TU PROPIA FUERZA</span>
+      <span>✦ ENVÍOS A TODA BOLIVIA</span>
+      <span>✦ PEDIDOS POR WHATSAPP: +591 78223685</span>
+      <span>✦ @LUXURYFITNESSBOLIVIA</span>
+    </div>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <header class="sticky top-0 z-50 bg-[#FAF7F2] border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-5 flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="#" class="flex flex-col items-start leading-none">
+        <span class="logo-luxury text-black" style="font-size:1.9rem;">LUXURY</span>
+        <span class="logo-fitness text-black" style="font-size:1.35rem; margin-top:-4px; margin-left:2px;">Fitness</span>
+      </a>
+
+      <!-- Nav desktop -->
+      <nav class="hidden md:flex items-center gap-7">
+        <a href="#" class="nav-link text-xs font-semibold uppercase tracking-widest"
+          onclick="filterCategory('todos'); return false;">Todos</a>
+        <a href="#" class="nav-link text-xs font-semibold uppercase tracking-widest"
+          onclick="filterCategory('cortos'); return false;">Conjuntos Cortos</a>
+        <a href="#" class="nav-link text-xs font-semibold uppercase tracking-widest"
+          onclick="filterCategory('largos'); return false;">Conjuntos Largos</a>
+        <a href="#" class="nav-link text-xs font-semibold uppercase tracking-widest"
+          onclick="filterCategory('especiales'); return false;">Especiales & Sets</a>
+        <a href="#contacto" class="nav-link text-xs font-semibold uppercase tracking-widest">Contacto</a>
+      </nav>
+
+      <!-- Icons -->
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/59178223685" target="_blank"
+          class="hidden md:flex items-center gap-2 bg-[#1A7A5E] text-white text-xs font-bold uppercase tracking-wide px-4 py-2 rounded-full hover:bg-[#145f4a] transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Pedir Ahora
+        </a>
+        <!-- Botón carrito -->
+        <button onclick="abrirCarrito()" class="relative p-2 hover:bg-gray-100 rounded-full transition-colors" title="Ver carrito">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-[#1A7A5E] text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center hidden">0</span>
+        </button>
+        <!-- Mobile menu -->
+        <button class="md:hidden p-1" id="mobile-menu-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#FAF7F2] border-t border-gray-200 px-5 py-4 space-y-3">
+      <a href="#" class="block text-xs font-bold uppercase tracking-widest py-1"
+        onclick="filterCategory('todos'); document.getElementById('mobile-menu').classList.add('hidden'); return false;">Todos</a>
+      <a href="#" class="block text-xs font-bold uppercase tracking-widest py-1"
+        onclick="filterCategory('cortos'); document.getElementById('mobile-menu').classList.add('hidden'); return false;">Conjuntos
+        Cortos</a>
+      <a href="#" class="block text-xs font-bold uppercase tracking-widest py-1"
+        onclick="filterCategory('largos'); document.getElementById('mobile-menu').classList.add('hidden'); return false;">Conjuntos
+        Largos</a>
+      <a href="#" class="block text-xs font-bold uppercase tracking-widest py-1"
+        onclick="filterCategory('especiales'); document.getElementById('mobile-menu').classList.add('hidden'); return false;">Especiales
+        & Sets</a>
+      <a href="#contacto" class="block text-xs font-bold uppercase tracking-widest py-1"
+        onclick="document.getElementById('mobile-menu').classList.add('hidden');">Contacto</a>
+      <a href="https://wa.me/59178223685" target="_blank"
+        class="flex items-center gap-2 bg-[#1A7A5E] text-white text-xs font-bold uppercase tracking-wide px-4 py-2.5 rounded-full w-full justify-center mt-2">Pedir
+        por WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="relative w-full overflow-hidden bg-[#1A7A5E]" style="min-height: 520px;">
+    <!-- Grid decorativo de fondo -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="grid grid-cols-4 h-full">
+        <div class="border-r border-white/30"></div>
+        <div class="border-r border-white/30"></div>
+        <div class="border-r border-white/30"></div>
+        <div></div>
+      </div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-5 py-10 md:py-20 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10">
+      <!-- Texto -->
+      <div class="text-white max-w-xl">
+        <p class="text-white/60 text-xs uppercase tracking-widest font-semibold mb-4">Catálogo 2026 · Bolivia</p>
+        <div class="flex flex-col items-start leading-none mb-6">
+          <span class="logo-luxury text-white" style="font-size: clamp(4rem, 10vw, 7rem);">LUXURY</span>
+          <span class="logo-fitness text-white" style="font-size: clamp(2.5rem, 6vw, 4.5rem); margin-top:-8px; margin-left:4px;">Fitness</span>
+        </div>
+        <p class="text-white/70 text-lg font-light italic mb-8">
+          "Brilla con tu propia fuerza"
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#catalogo"
+            class="bg-white text-[#1A7A5E] text-sm font-bold uppercase tracking-wide px-6 py-3 rounded-full hover:bg-gray-100 transition-colors">
+            Ver Catálogo
+          </a>
+          <a href="https://wa.me/59178223685" target="_blank"
+            class="border border-white text-white text-sm font-bold uppercase tracking-wide px-6 py-3 rounded-full hover:bg-white/10 transition-colors">
+            Hacer Pedido
+          </a>
+        </div>
+
+        <!-- Vista previa de productos en mobile -->
+        <div class="flex gap-2.5 mt-2 md:hidden overflow-x-auto no-scrollbar pb-1">
+          <div class="flex-shrink-0 w-[68px] h-24 rounded-2xl overflow-hidden ring-2 ring-white/30">
+            <img src="imagenes_productos/conjuntos_cortos_0-25.jpeg" class="w-full h-full object-cover object-top" loading="lazy" alt="Conjunto Corto" />
+          </div>
+          <div class="flex-shrink-0 w-[68px] h-24 rounded-2xl overflow-hidden ring-2 ring-white/30">
+            <img src="imagenes_productos/conjuntos_largos_0-28.jpeg" class="w-full h-full object-cover object-top" loading="lazy" alt="Conjunto Largo" />
+          </div>
+          <div class="flex-shrink-0 w-[68px] h-24 rounded-2xl overflow-hidden ring-2 ring-white/30">
+            <img src="imagenes_productos/sets_especiales_0-55.jpeg" class="w-full h-full object-cover object-top" loading="lazy" alt="Set Especial" />
+          </div>
+          <div class="flex-shrink-0 w-[68px] h-24 rounded-2xl overflow-hidden ring-2 ring-white/30">
+            <img src="imagenes_productos/set_especial_0-43.jpeg" class="w-full h-full object-cover object-top" loading="lazy" alt="Set Especial" />
+          </div>
+          <div class="flex-shrink-0 w-[68px] h-24 rounded-2xl overflow-hidden ring-2 ring-white/30">
+            <img src="imagenes_productos/enterizo_corto_0-27.jpeg" class="w-full h-full object-cover object-top" loading="lazy" alt="Enterizo" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Imagen featured -->
+      <div class="hidden md:block relative flex-shrink-0">
+        <div class="w-56 h-80 lg:w-72 lg:h-96 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20">
+          <img src="imagenes_productos/conjuntos_cortos_0-25.jpeg" alt="Luxury Fitness Bolivia"
+            class="w-full h-full object-cover object-top" />
+        </div>
+        <div class="absolute -bottom-3 -left-3 w-32 h-44 rounded-2xl overflow-hidden shadow-xl border-2 border-white/20 rotate-3">
+          <img src="imagenes_productos/sets_especiales_0-55.jpeg" alt="Sets especiales"
+            class="w-full h-full object-cover object-top" />
+        </div>
+      </div>
+
+      <!-- Stats / info tarjetas -->
+      <div class="flex flex-row md:flex-col gap-3 md:gap-4 overflow-x-auto no-scrollbar pb-1 md:pb-0 w-full md:w-auto">
+        <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-3 md:p-5 text-white flex-shrink-0 min-w-[100px] md:min-w-0">
+          <p class="text-2xl md:text-3xl font-black">14+</p>
+          <p class="text-white/60 text-[10px] md:text-xs uppercase tracking-wide">Modelos</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-3 md:p-5 text-white flex-shrink-0 min-w-[100px] md:min-w-0">
+          <p class="text-2xl md:text-3xl font-black">P–XL</p>
+          <p class="text-white/60 text-[10px] md:text-xs uppercase tracking-wide">Tallas</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3 md:p-5 flex-shrink-0 min-w-[110px] md:min-w-0">
+          <p class="text-[#1A7A5E] text-2xl md:text-3xl font-black">Bs. 150</p>
+          <p class="text-gray-400 text-[10px] md:text-xs uppercase tracking-wide">Precio desde</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORÍAS / FILTROS ── -->
+  <section class="sticky top-16 z-40 bg-[#FAF7F2] border-b border-gray-200 py-2.5 md:py-4">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="flex gap-2 md:gap-2.5 overflow-x-auto no-scrollbar" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
+        <button onclick="filterCategory('todos')" data-cat="todos"
+          class="cat-btn active flex-shrink-0 border border-gray-300 text-gray-700 text-xs font-bold uppercase tracking-wider px-5 py-2 rounded-full transition-colors hover:border-black hover:text-black">
+          Todos
+        </button>
+        <button onclick="filterCategory('cortos')" data-cat="cortos"
+          class="cat-btn flex-shrink-0 border border-gray-300 text-gray-700 text-xs font-bold uppercase tracking-wider px-5 py-2 rounded-full transition-colors hover:border-black hover:text-black">
+          Conjuntos Cortos
+        </button>
+        <button onclick="filterCategory('largos')" data-cat="largos"
+          class="cat-btn flex-shrink-0 border border-gray-300 text-gray-700 text-xs font-bold uppercase tracking-wider px-5 py-2 rounded-full transition-colors hover:border-black hover:text-black">
+          Conjuntos Largos
+        </button>
+        <button onclick="filterCategory('especiales')" data-cat="especiales"
+          class="cat-btn flex-shrink-0 border border-gray-300 text-gray-700 text-xs font-bold uppercase tracking-wider px-5 py-2 rounded-full transition-colors hover:border-black hover:text-black">
+          Conj. Especiales
+        </button>
+        <button onclick="filterCategory('enterizos')" data-cat="enterizos"
+          class="cat-btn flex-shrink-0 border border-gray-300 text-gray-700 text-xs font-bold uppercase tracking-wider px-5 py-2 rounded-full transition-colors hover:border-black hover:text-black">
+          Sets / Enterizos
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATÁLOGO PRODUCTOS ── -->
+  <section id="catalogo" class="py-12">
+    <div class="max-w-7xl mx-auto px-5">
+
+      <div class="flex items-baseline justify-between mb-8">
+        <div>
+          <p id="cat-label" class="text-xs text-gray-400 uppercase tracking-widest mb-1">Gestión 2026</p>
+          <h2 class="text-2xl font-black uppercase tracking-tight">Catálogo Completo</h2>
+        </div>
+        <span id="product-count" class="text-xs text-gray-400 font-medium">14 productos</span>
+      </div>
+
+      <!-- Grid productos -->
+      <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
+
+        <!-- â•â• CONJUNTOS CORTOS â•â• -->
+
+        <!-- 1. Código 0-25 -->
+        <div class="product-card cursor-pointer" data-category="cortos" data-product="Conjunto Corto" data-code="0-25">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/conjuntos_cortos_0-25.jpeg" alt="Conjunto Corto 0-25"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <!-- Category badge -->
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Conjunto
+                Corto</span>
+            </div>
+            <!-- Código -->
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-25</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Conjunto Corto</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/conjuntos_cortos_0-25.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#7DD3FC;"></span>Celeste</span>
+              <span class="swatch" data-img="imagenes_productos/lorem.png" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#F9A8D4;"></span>Rosa</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 150</span>
+              <span class="price-sep">|</span>
+              <span>Short</span><span class="font-bold text-gray-900">Bs. 280</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">XL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Código 0-33 -->
+        <div class="product-card cursor-pointer" data-category="cortos" data-product="Conjunto Corto" data-code="0-33">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/conjuntos_cortos_0-33.jpeg" alt="Conjunto Corto 0-33"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Conjunto
+                Corto</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-33</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Conjunto Corto</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/conjuntos_cortos_0-33.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#D4C5A9;"></span>Nude</span>
+              <span class="swatch" data-img="imagenes_productos/lorem.png" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#4ADE80;"></span>Verde</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 160</span>
+              <span class="price-sep">|</span>
+              <span>Short</span><span class="font-bold text-gray-900">Bs. 290</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">XL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- â•â• CONJUNTOS LARGOS â•â• -->
+
+        <!-- 3. Código 0-28 -->
+        <div class="product-card cursor-pointer" data-category="largos" data-product="Conjunto Largo" data-code="0-28">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/conjuntos_largos_0-28.jpeg" alt="Conjunto Largo 0-28"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Conjunto
+                Largo</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-28</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Conjunto Largo</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/conjuntos_largos_0-28.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#78350F;"></span>Marrón</span>
+              <span class="swatch" data-img="imagenes_productos/lorem.png" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#4ADE80;"></span>Verde</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 200</span>
+              <span class="price-sep">|</span>
+              <span>Legging</span><span class="font-bold text-gray-900">Bs. 320</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">XL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Código 0-03 -->
+        <div class="product-card cursor-pointer" data-category="largos" data-product="Conjunto Largo" data-code="0-03">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/conjunto_largo_0-03.jpeg" alt="Conjunto Largo 0-03"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Conjunto
+                Largo</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-03</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Conjunto Largo</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/conjunto_largo_0-03.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#B45309;"></span>Ladrillo</span>
+              <span class="swatch" data-img="imagenes_productos/lorem.png" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#111;"></span>Negro</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 220</span>
+              <span class="price-sep">|</span>
+              <span>Legging</span><span class="font-bold text-gray-900">Bs. 360</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Código 0-05 -->
+        <div class="product-card cursor-pointer" data-category="largos" data-product="Conjunto Largo" data-code="0-05">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/conjunto_largo_0-05.jpeg" alt="Conjunto Largo 0-05"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Conjunto
+                Largo</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-05</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Conjunto Largo</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/conjunto_largo_0-05.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#111;"></span>Negro</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 220</span>
+              <span class="price-sep">|</span>
+              <span>Legging</span><span class="font-bold text-gray-900">Bs. 360</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Código 0-52 -->
+        <div class="product-card cursor-pointer" data-category="largos" data-product="Conjunto Largo" data-code="0-52">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/conjuntos_largos_0-52.jpeg" alt="Conjunto Largo 0-52"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Conjunto
+                Largo</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-52</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Conjunto Largo</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/conjuntos_largos_0-52.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#F5F0E8; border:1px solid #ccc;"></span>Off luna</span>
+              <span class="swatch" data-img="imagenes_productos/lorem.png" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#111;"></span>Negro</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 220</span>
+              <span class="price-sep">|</span>
+              <span>Legging</span><span class="font-bold text-gray-900">Bs. 360</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">XL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Código 0-35 -->
+        <div class="product-card cursor-pointer" data-category="largos" data-product="Conjunto Largo" data-code="0-35">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/conjuntos_largos_0-35.jpeg" alt="Conjunto Largo 0-35"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Conjunto
+                Largo</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-35</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Conjunto Largo</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/conjuntos_largos_0-35.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#9CA3AF;"></span>Gris</span>
+              <span class="swatch" data-img="imagenes_productos/lorem.png" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#78350F;"></span>Marrón</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 200</span>
+              <span class="price-sep">|</span>
+              <span>Legging</span><span class="font-bold text-gray-900">Bs. 320</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">XL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- â•â• CONJUNTOS ESPECIALES â•â• -->
+
+        <!-- 8. Código 0-07 -->
+        <div class="product-card cursor-pointer" data-category="especiales" data-product="Conjunto Especial" data-code="0-07">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/conjuntos_especiales_0-07.jpeg" alt="Conjunto Especial 0-07"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Especial</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-07</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Conjunto Especial</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/conjuntos_especiales_0-07.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#9F1239;"></span>Boheme</span>
+              <span class="swatch" data-img="imagenes_productos/lorem.png" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#F87171;"></span>Folk</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 230</span>
+              <span class="price-sep">|</span>
+              <span>Legging</span><span class="font-bold text-gray-900">Bs. 345</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Código 0-43 -->
+        <div class="product-card cursor-pointer" data-category="especiales" data-product="Set Especial" data-code="0-43">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/set_especial_0-43.jpeg" alt="Set Especial 0-43"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Especial</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-43</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Set Especial</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/set_especial_0-43.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#D4C5A9;"></span>Nude</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 190</span>
+              <span class="price-sep">|</span>
+              <span>Legging</span><span class="font-bold text-gray-900">Bs. 350</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Código 0-41 -->
+        <div class="product-card cursor-pointer" data-category="especiales" data-product="Set Especial" data-code="0-41">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/set_especial_0-41.jpeg" alt="Set Especial 0-41"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-white/90 backdrop-blur text-gray-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Especial</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-41</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Set Especial</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/set_especial_0-41.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#6B7E8C;"></span>Cinza</span>
+            </div>
+            <div class="price-row inv-price">
+              <span>Top</span><span class="font-bold text-gray-900">Bs. 200</span>
+              <span class="price-sep">|</span>
+              <span>Legging</span><span class="font-bold text-gray-900">Bs. 340</span>
+            </div>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- â•â• SETS ESPECIALES / ENTERIZOS â•â• -->
+
+        <!-- 11. Código 0-27 -->
+        <div class="product-card cursor-pointer" data-category="enterizos" data-product="Enterizo Corto" data-code="0-27">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/enterizo_corto_0-27.jpeg" alt="Enterizo Corto 0-27"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-[#1A7A5E] text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Enterizo</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-27</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Enterizo Corto</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/enterizo_corto_0-27.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#6B7E8C;"></span>Cinza</span>
+              <span class="swatch" data-img="imagenes_productos/lorem.png" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#D4C5A9;"></span>Nude</span>
+            </div>
+            <p class="text-sm font-black text-gray-900 mb-1 inv-price">Bs. 480</p>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">XL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. Código 0-02 -->
+        <div class="product-card cursor-pointer" data-category="enterizos" data-product="Set Especial" data-code="0-02">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/set_especial_0-02.jpeg" alt="Set Especial 0-02"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-[#1A7A5E] text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Set
+                Especial</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-02</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Set Especial</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/set_especial_0-02.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#F9A8D4;"></span>Rosinha</span>
+            </div>
+            <p class="text-sm font-black text-gray-900 mb-1 inv-price">Bs. 480</p>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 13. Código 0-55 -->
+        <div class="product-card cursor-pointer" data-category="enterizos" data-product="Sets Especiales" data-code="0-55">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/sets_especiales_0-55.jpeg" alt="Set Especial 0-55"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-[#1A7A5E] text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Set
+                Especial</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-55</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Sets Especiales</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/sets_especiales_0-55.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#DC2626;"></span>Vermelho</span>
+              <span class="swatch" data-img="imagenes_productos/lorem.png" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#111;"></span>Black</span>
+            </div>
+            <p class="text-sm font-black text-gray-900 mb-1 inv-price">Bs. 520</p>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14. Código 0-32 -->
+        <div class="product-card cursor-pointer" data-category="enterizos" data-product="Set Especial" data-code="0-32">
+          <div class="relative overflow-hidden rounded-2xl mb-3 bg-white" style="aspect-ratio:3/4;">
+            <img src="imagenes_productos/set_especial_0-32.jpeg" alt="Set Especial 0-32"
+              class="product-img w-full h-full object-cover object-top" loading="lazy" />
+            <div class="absolute top-3 left-3">
+              <span
+                class="bg-[#1A7A5E] text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Set
+                Especial</span>
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="bg-black/60 text-white text-[9px] italic px-2 py-0.5 rounded">0-32</span>
+            </div>
+          </div>
+          <div class="px-0.5">
+            <h3 class="text-sm font-black uppercase leading-tight tracking-tight mb-1">Set Especial</h3>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="swatch active" data-img="imagenes_productos/set_especial_0-32.jpeg" onclick="seleccionarColor(this)"><span class="swatch-dot" style="background:#7F1D1D;"></span>Vino</span>
+            </div>
+            <p class="text-sm font-black text-gray-900 mb-1 inv-price">Bs. 480</p>
+            <div class="size-selector">
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">P</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">M</button>
+                <button onclick="seleccionarTalla(this)"
+                  class="talla-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors">L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /grid -->
+    </div>
+  </section>
+
+  <!-- ── FRASE MOTIVACIONAL ── -->
+  <section class="bg-[#1A7A5E] py-14 md:py-20 px-5">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="text-white/40 text-5xl font-black mb-6">✦</div>
+      <p class="text-white text-4xl md:text-6xl font-black uppercase leading-tight mb-3">
+        Cada <span class="font-serif italic font-normal">repetición</span><br />que haces
+      </p>
+      <p class="text-white text-4xl md:text-6xl font-black uppercase leading-tight mb-8">
+        es un <span class="font-serif italic font-normal">diamante</span><br />en formación
+      </p>
+      <p class="text-white/60 text-sm max-w-md mx-auto leading-relaxed">
+        "El verdadero lujo no está en alcanzar la perfección, sino en la constancia que transforma cada esfuerzo en un
+        logro."
+      </p>
+    </div>
+  </section>
+
+  <!-- ── CTA PEDIDO ── -->
+  <section class="py-14 bg-[#FAF7F2] border-y border-gray-200">
+    <div class="max-w-2xl mx-auto px-5 text-center">
+      <p class="text-xs uppercase tracking-widest font-bold text-[#1A7A5E] mb-2">¿Te gustó algo?</p>
+      <h2 class="text-3xl font-black uppercase mb-3">Haz tu pedido fácil</h2>
+      <p class="text-gray-500 text-sm mb-8">Escríbenos por WhatsApp con el código del producto, tu talla y color. Te
+        confirmamos disponibilidad al instante.</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="https://wa.me/59178223685?text=Hola!%20Vi%20el%20cat%C3%A1logo%20y%20me%20interesa%20un%20producto"
+          target="_blank"
+          class="flex items-center justify-center gap-2 bg-[#25D366] text-white text-sm font-bold uppercase tracking-wide px-7 py-3.5 rounded-full hover:bg-[#1fbd5b] transition-colors shadow-lg w-full sm:w-auto">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Pedir por WhatsApp
+        </a>
+        <a href="https://instagram.com/luxuryfitnessbolivia" target="_blank"
+          class="flex items-center justify-center gap-2 border border-gray-300 text-gray-700 text-sm font-bold uppercase tracking-wide px-7 py-3.5 rounded-full hover:border-black hover:text-black transition-colors w-full sm:w-auto">
+          Ver Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACTO ── -->
+  <section id="contacto" class="py-14 bg-white border-t border-gray-100">
+    <div class="max-w-5xl mx-auto px-5">
+      <div class="text-center mb-10">
+        <p class="text-xs uppercase tracking-widest font-bold text-[#1A7A5E] mb-1">Encuéntranos</p>
+        <h2 class="text-2xl font-black uppercase">Contacto</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/59178223685" target="_blank" class="group">
+          <div
+            class="w-12 h-12 mx-auto mb-3 bg-[#1A7A5E]/10 rounded-full flex items-center justify-center group-hover:bg-[#1A7A5E] transition-colors">
+            <svg class="w-6 h-6 text-[#1A7A5E] group-hover:text-white transition-colors" fill="currentColor"
+              viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-wide mb-1">WhatsApp</p>
+          <p class="text-xs text-gray-500">+591 78223685</p>
+        </a>
+        <!-- Instagram -->
+        <a href="https://instagram.com/luxuryfitnessbolivia" target="_blank" class="group">
+          <div
+            class="w-12 h-12 mx-auto mb-3 bg-[#1A7A5E]/10 rounded-full flex items-center justify-center group-hover:bg-[#1A7A5E] transition-colors">
+            <svg class="w-6 h-6 text-[#1A7A5E] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-wide mb-1">Instagram</p>
+          <p class="text-xs text-gray-500">@luxuryfitnessbolivia</p>
+        </a>
+        <!-- Email -->
+        <a href="mailto:luxuryfitnessbolivia@gmail.com" class="group">
+          <div
+            class="w-12 h-12 mx-auto mb-3 bg-[#1A7A5E]/10 rounded-full flex items-center justify-center group-hover:bg-[#1A7A5E] transition-colors">
+            <svg class="w-6 h-6 text-[#1A7A5E] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="1.8">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-wide mb-1">Correo</p>
+          <p class="text-xs text-gray-500 break-all">luxuryfitnessbolivia@gmail.com</p>
+        </a>
+        <!-- Dirección -->
+        <div class="group">
+          <div class="w-12 h-12 mx-auto mb-3 bg-[#1A7A5E]/10 rounded-full flex items-center justify-center">
+            <svg class="w-6 h-6 text-[#1A7A5E]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="1.8">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-wide mb-1">Dirección</p>
+          <p class="text-xs text-gray-500">Av. Banzer, 3er anillo externo<br />al lado de Incerpaz</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CLIENTAS LUXURY ── -->
+  <section id="resenas-section" style="display:none;background:#EDE9E3;" class="py-14 md:py-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <!-- Título -->
+      <div class="text-center mb-10 px-5">
+        <p class="text-xs font-black uppercase tracking-widest text-[#1A7A5E] mb-2">Testimonios</p>
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-gray-900 mb-5">Lo que dicen nuestras clientas</h2>
+        <div class="flex items-center justify-center gap-3">
+          <div class="h-px w-12" style="background:#c4b9aa;"></div>
+          <span style="color:#c4b9aa;font-size:10px;">✦</span>
+          <div class="h-px w-12" style="background:#c4b9aa;"></div>
+        </div>
+      </div>
+      <!-- Carrusel -->
+      <div id="resenas-wrapper" class="relative px-5 md:px-14">
+        <button id="resenas-prev" class="hidden md:flex resena-nav-btn" style="left:0;">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="resenas-next" class="hidden md:flex resena-nav-btn" style="right:0;">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div id="resenas-track"></div>
+      </div>
+      <!-- Dots -->
+      <div id="resenas-dots" class="flex items-center justify-center gap-2 mt-5 px-5"></div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="bg-black text-white py-10 px-5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex flex-col items-start leading-none">
+        <span class="logo-luxury text-white" style="font-size:1.7rem;">LUXURY</span>
+        <span class="logo-fitness text-white" style="font-size:1.2rem; margin-top:-3px; margin-left:2px;">Fitness</span>
+      </div>
+      <p class="text-white/30 text-xs text-center">© 2026 Luxury Fitness Bolivia · Club Luxury · Todos los derechos
+        reservados</p>
+      <div class="flex gap-4">
+        <a href="https://wa.me/59178223685" target="_blank"
+          class="text-white/40 hover:text-white transition-colors text-xs font-medium">WhatsApp</a>
+        <a href="https://instagram.com/luxuryfitnessbolivia" target="_blank"
+          class="text-white/40 hover:text-white transition-colors text-xs font-medium">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Quick Add → WhatsApp
+    function pedirTalla(btn, talla) {
+      const card = btn.closest('.product-card');
+      const producto = card.dataset.product || 'Producto';
+      const codigo = card.dataset.code || '';
+      const msg = encodeURIComponent(
+        `Hola! Me interesa el ${producto} código ${codigo} en talla ${talla}. ¿Está disponible?`
+      );
+      window.open(`https://wa.me/59178223685?text=${msg}`, '_blank');
+    }
+
+    // Category filter
+    function filterCategory(cat) {
+      const cards = document.querySelectorAll('.product-card');
+      const buttons = document.querySelectorAll('.cat-btn');
+      const label = document.getElementById('cat-label');
+      const count = document.getElementById('product-count');
+
+      // Update active button
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.cat === cat) btn.classList.add('active');
+      });
+
+      // Filter cards
+      let visible = 0;
+      cards.forEach(card => {
+        const cardCat = card.dataset.category;
+        const match = cat === 'todos'
+          || cardCat === cat
+          || (cat === 'especiales' && (cardCat === 'especiales' || cardCat === 'enterizos'));
+        if (match) {
+          card.style.display = '';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Update label
+      const labels = {
+        todos: 'Gestión 2026',
+        cortos: 'Conjuntos Cortos',
+        largos: 'Conjuntos Largos',
+        especiales: 'Conjuntos Especiales & Sets',
+        enterizos: 'Sets Especiales & Enterizos',
+      };
+      label.textContent = labels[cat] || 'Catálogo';
+      count.textContent = visible + ' producto' + (visible !== 1 ? 's' : '');
+
+      // Scroll to catalog
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Contador dinámico inicial
+    document.getElementById('product-count').textContent =
+      document.querySelectorAll('.product-card').length + ' productos';
+
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    // SISTEMA DE INVENTARIO EN TIEMPO REAL — Google Sheets como CSV
+    // ───────────────────────────────────────────────────────────────────
+    // Para cambiar la fuente de datos, edita únicamente esta constante:
+    const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTCZzFxHqoJK6rKjsF2h822DhzT7hCImjEij0d0f6CTdDAwd7egHjqPb8r1PjP2_TWLinz9I20ACv4i/pub?gid=2105895458&single=true&output=csv';
+    // ⚠️ Reservas: pegar aquí la URL del Apps Script desplegado (ver instrucciones)
+    const GAS_URL = 'REEMPLAZAR_CON_URL_DEL_GAS_AQUI';
+    const RESERVA_DURACION_MS = 15 * 60 * 1000;
+    const SESSION_ID = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+    let _ultimoInventario = {}; // Caché del último estado recibido
+
+    // ── Parsers CSV ──────────────────────────────────────────────────
+    function parsearCSV(texto) {
+      // Filtra filas completamente vacías (solo comas) que Google Sheets puede incluir al inicio
+      const lineas = texto.trim().split(/\r?\n/).filter(l => l.replace(/,/g, '').trim() !== '');
+      if (lineas.length < 2) return {};
+      const encabezados = parsearFila(lineas[0]);
+      const inventario = {};
+      for (let i = 1; i < lineas.length; i++) {
+        const valores = parsearFila(lineas[i]);
+        const fila = {};
+        encabezados.forEach((h, idx) => { fila[h.trim()] = (valores[idx] || '').trim(); });
+        if (fila.Codigo) {
+          if (!inventario[fila.Codigo]) inventario[fila.Codigo] = [];
+          inventario[fila.Codigo].push(fila);
+        }
+      }
+      return inventario;
+    }
+
+    function parsearFila(linea) {
+      const campos = [];
+      let campo = '';
+      let enComillas = false;
+      for (const c of linea) {
+        if (c === '"') { enComillas = !enComillas; }
+        else if (c === ',' && !enComillas) { campos.push(campo); campo = ''; }
+        else { campo += c; }
+      }
+      campos.push(campo);
+      return campos;
+    }
+
+    function getDatosActivos(card) {
+      const filas = _ultimoInventario[card.dataset.code];
+      if (!filas || !filas.length) return null;
+      const swatches = card.querySelectorAll('.swatch');
+      const idx = Array.from(swatches).findIndex(s => s.classList.contains('active'));
+      return filas[Math.max(0, idx)] || filas[0];
+    }
+
+    function getStockPieza(datos, prefix, talla) {
+      const raw = datos[`${prefix}Stock${talla}`];
+      if (!raw || raw.trim() === '') return 0;
+      const n = parseInt(raw);
+      return isNaN(n) ? 0 : Math.max(0, n);
+    }
+
+    function buildStockMap(datos, prefix) {
+      const map = {};
+      ['P', 'M', 'L', 'XL'].forEach(t => { map[t] = getStockPieza(datos, prefix, t); });
+      return map;
+    }
+
+    function buildCombinedStockMap(datos) {
+      const topMap = buildStockMap(datos, 'Top');
+      const botMap = buildStockMap(datos, 'Bot');
+      const combined = {};
+      ['P', 'M', 'L', 'XL'].forEach(t => {
+        const top = topMap[t], bot = botMap[t];
+        if (top === null && bot === null) { combined[t] = null; }
+        else { combined[t] = Math.max(top !== null ? top : 0, bot !== null ? bot : 0); }
+      });
+      return combined;
+    }
+
+    // ── Actualizadores de DOM ────────────────────────────────────────
+    function actualizarPrecio(card, datos) {
+      const el = card.querySelector('.inv-price');
+      if (!el) return;
+      const pTop    = datos.PrecioTop    && parseFloat(datos.PrecioTop)    > 0 ? parseFloat(datos.PrecioTop)    : null;
+      // PrecioBottom vacío o 0 → prenda de 1 pieza (enterizo, set, etc.)
+      const pBottom = datos.PrecioBottom && parseFloat(datos.PrecioBottom) > 0 ? parseFloat(datos.PrecioBottom) : null;
+      const cat     = card.dataset.category;
+
+      if (pTop && pBottom) {
+        // 2 piezas: mostrar Top + Short/Legging por separado
+        const labelBottom = cat === 'cortos' ? 'Short' : 'Legging';
+        el.className = 'price-row inv-price';
+        el.innerHTML = `<span>Top</span><span class="font-bold text-gray-900">Bs. ${pTop}</span><span class="price-sep">|</span><span>${labelBottom}</span><span class="font-bold text-gray-900">Bs. ${pBottom}</span>`;
+      } else if (pTop) {
+        // 1 pieza: mostrar precio único
+        el.className = 'text-sm font-black text-gray-900 mb-1 inv-price';
+        el.textContent = `Bs. ${pTop}`;
+      }
+    }
+
+    function actualizarTallas(card, stockMap) {
+      const botones = card.querySelectorAll('.talla-btn');
+      let hayPocoStock = false;
+
+      botones.forEach(btn => {
+        const talla = btn.textContent.trim();
+        const stock = stockMap[talla] ?? 0;
+
+        btn.disabled = false;
+        btn.style.cssText = '';
+        btn.classList.remove('opacity-30', 'cursor-not-allowed', 'soldout');
+        btn.removeAttribute('title');
+
+        if (stock === 0) {
+          btn.disabled = true;
+          btn.classList.add('opacity-30', 'cursor-not-allowed', 'soldout');
+          btn.classList.remove('selected');
+          btn.style.textDecoration = 'line-through';
+          btn.style.pointerEvents = 'none';
+        } else if (stock <= 3) {
+          hayPocoStock = true;
+          btn.style.borderColor = '#f59e0b';
+          btn.style.color = '#92400e';
+          btn.title = `¡Solo quedan ${stock}!`;
+        }
+      });
+
+      // Badge en imagen (siempre visible, no requiere hover)
+      const imgContainer = card.querySelector('[style*="aspect-ratio"]');
+      if (imgContainer) {
+        const badgeExistente = imgContainer.querySelector('.inv-pocas-badge');
+        if (hayPocoStock) {
+          if (!badgeExistente) {
+            const b = document.createElement('div');
+            b.className = 'inv-pocas-badge absolute left-3 z-10';
+            b.style.top = '40px';
+            b.innerHTML = '<span style="background:#f59e0b;color:#fff;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;white-space:nowrap;">⚠ Pocas unidades</span>';
+            imgContainer.appendChild(b);
+          }
+        } else if (badgeExistente) {
+          badgeExistente.remove();
+        }
+      }
+
+      // Aviso dentro del panel de tallas
+      const panel = card.querySelector('.size-selector');
+      if (!panel) return;
+      const avisoExistente = panel.querySelector('.inv-pocas-aviso');
+      if (hayPocoStock) {
+        if (!avisoExistente) {
+          const aviso = document.createElement('p');
+          aviso.className = 'inv-pocas-aviso';
+          aviso.style.cssText = 'font-size:8px;color:#b45309;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:5px;';
+          aviso.textContent = '⚠ Pocas unidades en tallas marcadas';
+          panel.appendChild(aviso);
+        }
+      } else if (avisoExistente) {
+        avisoExistente.remove();
+      }
+    }
+
+    function actualizarBotonesPieza(card, datos) {
+      const tallas = ['P', 'M', 'L', 'XL'];
+      card.querySelectorAll('.pieza-btn').forEach(pbtn => {
+        const nombre = (pbtn.firstChild && pbtn.firstChild.nodeType === 3 ? pbtn.firstChild.textContent.trim() : pbtn.textContent.trim());
+        const prefix = nombre === 'Top' ? 'Top' : 'Bot';
+        const stockMap = buildStockMap(datos, prefix);
+        const conInfo = tallas.filter(t => stockMap[t] !== null);
+        const totalStock = conInfo.reduce((sum, t) => sum + (stockMap[t] || 0), 0);
+        pbtn.disabled = false;
+        pbtn.classList.remove('soldout', 'selected');
+        if (conInfo.length > 0 && totalStock === 0) {
+          pbtn.disabled = true;
+          pbtn.classList.add('soldout');
+        }
+        // No talla selected — clear label
+        const lbl = pbtn.closest('.pieza-item') && pbtn.closest('.pieza-item').querySelector('.pieza-stock-lbl');
+        if (lbl) { lbl.textContent = ''; lbl.style.color = ''; }
+      });
+    }
+
+    function actualizarBotonesPiezaPorTalla(card, datos, talla) {
+      card.querySelectorAll('.pieza-btn').forEach(pbtn => {
+        const nombre = (pbtn.firstChild && pbtn.firstChild.nodeType === 3 ? pbtn.firstChild.textContent.trim() : pbtn.textContent.trim());
+        const prefix = nombre === 'Top' ? 'Top' : 'Bot';
+        const stock = getStockPieza(datos, prefix, talla);
+        pbtn.disabled = false;
+        pbtn.classList.remove('soldout');
+        const lbl = pbtn.closest('.pieza-item') && pbtn.closest('.pieza-item').querySelector('.pieza-stock-lbl');
+        if (stock === 0) {
+          pbtn.disabled = true;
+          pbtn.classList.add('soldout');
+          if (pbtn.classList.contains('selected')) pbtn.classList.remove('selected');
+          if (lbl) { lbl.textContent = 'agotado'; lbl.style.color = '#ef4444'; }
+        } else if (stock !== null && stock <= 3) {
+          if (lbl) { lbl.textContent = 'pocas unidades'; lbl.style.color = '#f59e0b'; }
+        } else {
+          if (lbl) { lbl.textContent = ''; lbl.style.color = ''; }
+        }
+      });
+    }
+
+    function mostrarBadgeAgotado(card) {
+      const imgContainer = card.querySelector('[style*="aspect-ratio"]');
+      if (!imgContainer || imgContainer.querySelector('.inv-agotado-badge')) return;
+      const badge = document.createElement('div');
+      badge.className = 'inv-agotado-badge absolute inset-0 flex items-center justify-center z-20 rounded-2xl';
+      badge.style.background = 'rgba(0,0,0,0.55)';
+      badge.innerHTML = '<span style="background:rgba(0,0,0,0.85);color:white;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:8px 20px;border-radius:999px;">AGOTADO</span>';
+      imgContainer.appendChild(badge);
+      card.querySelectorAll('.talla-btn').forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add('soldout');
+        btn.classList.remove('selected');
+      });
+      card.querySelectorAll('.swatch').forEach(s => s.classList.add('swatch-soldout'));
+    }
+
+    function limpiarBadgeAgotado(card) {
+      const badge = card.querySelector('.inv-agotado-badge');
+      if (badge) badge.remove();
+      card.querySelectorAll('.swatch').forEach(s => s.classList.remove('swatch-soldout'));
+    }
+
+    // ── Motor principal ──────────────────────────────────────────────
+    function aplicarInventario(inventario) {
+      const tallas = ['P', 'M', 'L', 'XL'];
+      document.querySelectorAll('.product-card').forEach(card => {
+        const codigo = card.dataset.code;
+        const filasNuevas = inventario[codigo];
+        if (!filasNuevas || !filasNuevas.length) return;
+
+        if (JSON.stringify(filasNuevas) === JSON.stringify(_ultimoInventario[codigo])) return;
+
+        const swatches = card.querySelectorAll('.swatch');
+        const activeIdx = Math.max(0, Array.from(swatches).findIndex(s => s.classList.contains('active')));
+        const datosActivos = filasNuevas[activeIdx] || filasNuevas[0];
+
+        actualizarPrecio(card, datosActivos);
+
+        // Marcar individualmente cada swatch como agotado o no según su fila de color
+        const esDePiezas = card.querySelectorAll('.pieza-btn').length > 0;
+        swatches.forEach((swatch, i) => {
+          const filaColor = filasNuevas[i];
+          if (!filaColor) { swatch.classList.remove('swatch-soldout'); return; }
+          const agotado = esDePiezas
+            ? tallas.every(t => buildStockMap(filaColor, 'Top')[t] === 0) && tallas.every(t => buildStockMap(filaColor, 'Bot')[t] === 0)
+            : tallas.every(t => buildStockMap(filaColor, 'Top')[t] === 0);
+          swatch.classList.toggle('swatch-soldout', agotado);
+        });
+
+        if (esDePiezas) {
+          const selectedPieza = card.querySelector('.pieza-btn.selected');
+          if (selectedPieza) {
+            const nombre = (selectedPieza.firstChild && selectedPieza.firstChild.nodeType === 3 ? selectedPieza.firstChild.textContent.trim() : selectedPieza.textContent.trim());
+            const prefix = nombre === 'Top' ? 'Top' : 'Bot';
+            actualizarTallas(card, buildStockMap(datosActivos, prefix));
+          } else {
+            actualizarTallas(card, buildCombinedStockMap(datosActivos));
+          }
+          actualizarBotonesPieza(card, datosActivos);
+          const selectedTalla = card.querySelector('.talla-btn.selected');
+          if (selectedTalla) actualizarBotonesPiezaPorTalla(card, datosActivos, selectedTalla.textContent.trim());
+          const todasAgotadas = filasNuevas.every(f =>
+            tallas.every(t => buildStockMap(f, 'Top')[t] === 0) && tallas.every(t => buildStockMap(f, 'Bot')[t] === 0)
+          );
+          if (todasAgotadas) mostrarBadgeAgotado(card); else limpiarBadgeAgotado(card);
+        } else {
+          actualizarTallas(card, buildStockMap(datosActivos, 'Top'));
+          const todasAgotadas = filasNuevas.every(f => tallas.every(t => buildStockMap(f, 'Top')[t] === 0));
+          if (todasAgotadas) mostrarBadgeAgotado(card); else limpiarBadgeAgotado(card);
+        }
+      });
+      _ultimoInventario = inventario;
+    }
+
+    async function fetchInventario() {
+      const resp = await fetch(SHEET_CSV_URL, { cache: 'no-cache' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      return parsearCSV(await resp.text());
+    }
+
+    async function cargarInventario() {
+      try {
+        aplicarInventario(await fetchInventario());
+      } catch (err) {
+        // Falla silenciosa: el HTML base sigue mostrándose normalmente
+        console.warn('[Inventario] No se pudo cargar el Sheet:', err.message);
+      }
+    }
+
+    // Carga inicial
+    cargarInventario();
+
+    // Polling automático cada 60 s — fallo completamente silencioso, sin parpadeos
+    setInterval(async () => {
+      try { aplicarInventario(await fetchInventario()); } catch { /* silencioso */ }
+      cargarResenas();
+      gasCall({ action: 'limpiarVencidas' }).catch(() => {});
+    }, 60000);
+
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    // CARRITO DE COMPRAS
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+    function seleccionarColor(el) {
+      const card = el.closest('.product-card');
+      const img = card.querySelector('.product-img');
+      const src = el.dataset.img;
+      if (src && !img.src.endsWith(src)) {
+        const container = img.parentElement;
+        const dot = el.querySelector('.swatch-dot');
+        const swatchColor = dot ? (dot.style.background || dot.style.backgroundColor) : '';
+        // Smooth bg transition to swatch color
+        container.style.transition = 'background-color 0.5s ease';
+        if (swatchColor) container.style.backgroundColor = swatchColor;
+        const preload = new Image();
+        preload.onload = () => {
+          // Fade out old image (uses CSS transition: 0.15s)
+          img.style.opacity = '0';
+          function onFadeOut(e) {
+            if (e.propertyName !== 'opacity') return;
+            img.removeEventListener('transitionend', onFadeOut);
+            img.src = src;
+            // Fade in new image slower for premium feel
+            img.style.transition = 'opacity 0.45s ease, transform 0.5s ease';
+            img.style.opacity = '1';
+            function onFadeIn(e) {
+              if (e.propertyName !== 'opacity') return;
+              img.removeEventListener('transitionend', onFadeIn);
+              img.style.transition = '';
+              // Smoothly return bg to white
+              container.style.transition = 'background-color 0.6s ease-out';
+              container.style.backgroundColor = '';
+              container.addEventListener('transitionend', function onBgDone() {
+                container.removeEventListener('transitionend', onBgDone);
+                container.style.transition = '';
+              }, { once: true });
+            }
+            img.addEventListener('transitionend', onFadeIn);
+          }
+          img.addEventListener('transitionend', onFadeOut);
+        };
+        preload.onerror = () => {
+          img.src = src;
+          container.style.backgroundColor = '';
+          container.style.transition = '';
+        };
+        preload.src = src;
+      }
+      card.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      card.querySelectorAll('.pieza-btn').forEach(b => b.classList.remove('selected'));
+      card.querySelectorAll('.talla-btn').forEach(b => b.classList.remove('selected'));
+      const msg = card.querySelector('.val-msg');
+      if (msg) msg.remove();
+      const newIdx = Array.from(card.querySelectorAll('.swatch')).indexOf(el);
+      const filas = _ultimoInventario[card.dataset.code];
+      const datos = filas ? (filas[Math.max(0, newIdx)] || filas[0]) : null;
+      if (datos) {
+        actualizarPrecio(card, datos);
+        if (card.querySelectorAll('.pieza-btn').length > 0) {
+          actualizarBotonesPieza(card, datos);
+          actualizarTallas(card, buildCombinedStockMap(datos));
+        } else {
+          actualizarTallas(card, buildStockMap(datos, 'Top'));
+        }
+      }
+    }
+
+    function resetearTarjeta(card) {
+      const swatches = card.querySelectorAll('.swatch');
+      swatches.forEach(s => s.classList.remove('active'));
+      if (swatches.length > 0) {
+        swatches[0].classList.add('active');
+        const img = card.querySelector('.product-img');
+        if (img && swatches[0].dataset.img) img.src = swatches[0].dataset.img;
+      }
+      card.querySelectorAll('.pieza-btn').forEach(b => b.classList.remove('selected'));
+      card.querySelectorAll('.talla-btn').forEach(b => b.classList.remove('selected'));
+      card.querySelectorAll('.pieza-stock-lbl').forEach(lbl => { lbl.textContent = ''; lbl.style.color = ''; });
+      const datos = getDatosActivos(card);
+      if (datos) {
+        actualizarPrecio(card, datos);
+        if (card.querySelectorAll('.pieza-btn').length > 0) {
+          actualizarBotonesPieza(card, datos);
+          actualizarTallas(card, buildCombinedStockMap(datos));
+        } else {
+          actualizarTallas(card, buildStockMap(datos, 'Top'));
+        }
+      }
+    }
+
+    let carrito = JSON.parse(localStorage.getItem('lf_carrito') || '[]');
+
+    function guardarCarrito() {
+      localStorage.setItem('lf_carrito', JSON.stringify(carrito));
+    }
+
+    function actualizarBadge() {
+      const badge = document.getElementById('cart-badge');
+      const verPedidoBtn = document.getElementById('ver-pedido-btn');
+      const verPedidoCount = document.getElementById('ver-pedido-count');
+      const total = carrito.reduce((s, i) => s + (i.cantidad || 1), 0);
+      if (total === 0) {
+        badge.classList.add('hidden');
+        verPedidoBtn.classList.remove('visible');
+        document.body.style.paddingBottom = '';
+      } else {
+        badge.textContent = total > 9 ? '9+' : total;
+        badge.classList.remove('hidden');
+        badge.classList.add('badge-pop');
+        setTimeout(() => badge.classList.remove('badge-pop'), 300);
+        verPedidoCount.textContent = total;
+        verPedidoBtn.classList.add('visible');
+        document.body.style.paddingBottom = '82px';
+      }
+    }
+
+    function extraerPrecio(card) {
+      const el = card.querySelector('.inv-price');
+      if (!el) return '';
+      // Precio simple
+      if (el.tagName === 'P' || el.classList.contains('text-sm')) return el.textContent.trim();
+      // Precio doble: extraer los dos Bs. X
+      const spans = el.querySelectorAll('.font-bold');
+      if (spans.length >= 2) return `Top ${spans[0].textContent.trim()} | Bottom ${spans[1].textContent.trim()}`;
+      if (spans.length === 1) return spans[0].textContent.trim();
+      return el.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    function seleccionarTalla(btn) {
+      if (btn.disabled || btn.classList.contains('soldout')) return;
+      const card = btn.closest('.product-card');
+      const msg = card.querySelector('.val-msg');
+      if (msg) msg.remove();
+
+      if (btn.classList.contains('selected')) {
+        btn.classList.remove('selected');
+        card.querySelectorAll('.pieza-stock-lbl').forEach(lbl => { lbl.textContent = ''; lbl.style.color = ''; });
+        return;
+      }
+
+      card.querySelectorAll('.talla-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const datos = getDatosActivos(card);
+      if (datos && card.querySelectorAll('.pieza-btn').length > 0) {
+        actualizarBotonesPiezaPorTalla(card, datos, btn.textContent.trim());
+      }
+    }
+
+    function obtenerPiezas(card) {
+      const priceEl = card.querySelector('.inv-price');
+      if (!priceEl) return null;
+      const labels = [...priceEl.querySelectorAll('span:not([class])')];
+      const prices = [...priceEl.querySelectorAll('span.font-bold')];
+      if (prices.length < 2 || labels.length < 2) return null;
+      return labels.slice(0, prices.length).map((lbl, i) => ({
+        nombre: lbl.textContent.trim(),
+        precio: prices[i]?.textContent.trim() || ''
+      }));
+    }
+
+    function seleccionarPieza(btn) {
+      const card = btn.closest('.product-card');
+      const msg = card.querySelector('.val-msg');
+      if (msg) msg.remove();
+
+      if (btn.classList.contains('selected')) {
+        btn.classList.remove('selected');
+        card.querySelectorAll('.talla-btn').forEach(b => b.classList.remove('selected'));
+        card.querySelectorAll('.pieza-stock-lbl').forEach(lbl => { lbl.textContent = ''; lbl.style.color = ''; });
+        const datosD = getDatosActivos(card);
+        if (datosD) actualizarTallas(card, buildCombinedStockMap(datosD));
+        return;
+      }
+
+      card.querySelectorAll('.pieza-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      card.querySelectorAll('.talla-btn').forEach(b => b.classList.remove('selected'));
+      card.querySelectorAll('.pieza-stock-lbl').forEach(lbl => { lbl.textContent = ''; lbl.style.color = ''; });
+      const datosS = getDatosActivos(card);
+      if (datosS) {
+        const nombre = (btn.firstChild && btn.firstChild.nodeType === 3 ? btn.firstChild.textContent.trim() : btn.textContent.trim());
+        const prefix = nombre === 'Top' ? 'Top' : 'Bot';
+        actualizarTallas(card, buildStockMap(datosS, prefix));
+      }
+    }
+
+    function mostrarValidacion(card, msg) {
+      const existing = card.querySelector('.val-msg');
+      if (existing) existing.remove();
+      const el = document.createElement('p');
+      el.className = 'val-msg';
+      el.textContent = '⚠ ' + msg;
+      const btnAgregar = card.querySelector('.btn-agregar');
+      if (btnAgregar) btnAgregar.insertAdjacentElement('beforebegin', el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 2500);
+    }
+
+    function parsearPrecioNumerico(precioStr) {
+      if (!precioStr) return 0;
+      const matches = [...precioStr.matchAll(/Bs\.\s*(\d+)/g)];
+      return matches.reduce((sum, m) => sum + parseInt(m[1]), 0);
+    }
+
+    function calcularTotal() {
+      return carrito.reduce((sum, item) => {
+        return sum + parsearPrecioNumerico(item.precio) * (item.cantidad || 1);
+      }, 0);
+    }
+
+    function descontarStockLocal(card, pieza, talla) {
+      const codigo = card.dataset.code;
+      const filas = _ultimoInventario[codigo];
+      if (!filas || !filas.length) return;
+      const swatches = card.querySelectorAll('.swatch');
+      const activeIdx = Math.max(0, Array.from(swatches).findIndex(s => s.classList.contains('active')));
+      const datos = filas[activeIdx] || filas[0];
+      const prefix = pieza === 'Top' ? 'Top' : (pieza ? 'Bot' : 'Top');
+      const key = `${prefix}Stock${talla}`;
+      const current = parseInt(datos[key] || '0');
+      if (current > 0) datos[key] = String(current - 1);
+      if (card.querySelectorAll('.pieza-btn').length > 0) {
+        const selectedPieza = card.querySelector('.pieza-btn.selected');
+        if (selectedPieza) {
+          const nombre = (selectedPieza.firstChild && selectedPieza.firstChild.nodeType === 3 ? selectedPieza.firstChild.textContent.trim() : selectedPieza.textContent.trim());
+          const pfx = nombre === 'Top' ? 'Top' : 'Bot';
+          actualizarTallas(card, buildStockMap(datos, pfx));
+        }
+        actualizarBotonesPieza(card, datos);
+        const selectedTalla = card.querySelector('.talla-btn.selected');
+        if (selectedTalla) actualizarBotonesPiezaPorTalla(card, datos, selectedTalla.textContent.trim());
+      } else {
+        actualizarTallas(card, buildStockMap(datos, 'Top'));
+      }
+    }
+
+    let _toastTimer = null, _toastFadeTimer = null;
+    function mostrarToast(nombre) {
+      const toast = document.getElementById('cart-toast');
+      clearTimeout(_toastTimer);
+      clearTimeout(_toastFadeTimer);
+      toast.textContent = '✓ ' + nombre + ' agregado al carrito';
+      toast.classList.remove('fading');
+      void toast.offsetWidth; // force reflow so transition re-fires on rapid calls
+      toast.classList.add('visible');
+      _toastTimer = setTimeout(() => {
+        toast.classList.remove('visible');
+        toast.classList.add('fading');
+        _toastFadeTimer = setTimeout(() => toast.classList.remove('fading'), 420);
+      }, 2500);
+    }
+
+    // ── Helpers GAS ──────────────────────────────────────────────────
+    async function gasCall(params) {
+      if (GAS_URL === 'REEMPLAZAR_CON_URL_DEL_GAS_AQUI') return null;
+      try {
+        const qs = new URLSearchParams(params).toString();
+        const resp = await fetch(`${GAS_URL}?${qs}`, { redirect: 'follow' });
+        return await resp.json();
+      } catch (err) {
+        console.warn('[GAS]', err.message);
+        return null;
+      }
+    }
+
+    function liberarReserva(reservaId) {
+      if (reservaId) gasCall({ action: 'liberar', reservaId }).catch(() => {});
+    }
+
+    function vaciarCarrito() {
+      carrito.forEach(item => { if (item.reservaId && !item.reservaConfirmada) liberarReserva(item.reservaId); });
+      carrito = [];
+      guardarCarrito();
+      actualizarBadge();
+      renderizarCarrito();
+    }
+
+    // ── Countdown de reservas ─────────────────────────────────────────
+    let _countdownInterval = null;
+    function iniciarCountdownsCarrito() {
+      clearInterval(_countdownInterval);
+      _countdownInterval = setInterval(() => {
+        const els = document.querySelectorAll('.reserva-countdown');
+        if (!els.length) return;
+        let vencidos = [];
+        els.forEach(el => {
+          const expira = parseInt(el.dataset.expira);
+          const itemId = parseFloat(el.dataset.itemid);
+          const restante = expira - Date.now();
+          if (restante <= 0) {
+            vencidos.push(itemId);
+          } else {
+            const min = Math.floor(restante / 60000);
+            const sec = Math.floor((restante % 60000) / 1000);
+            el.textContent = `⏱ Reservado por ${min}:${sec.toString().padStart(2, '0')}`;
+            el.style.color = restante < 120000 ? '#ef4444' : '#d97706';
+          }
+        });
+        if (vencidos.length) {
+          vencidos.forEach(itemId => {
+            const item = carrito.find(i => i.id === itemId);
+            if (item) { liberarReserva(item.reservaId); }
+          });
+          carrito = carrito.filter(i => !vencidos.includes(i.id));
+          guardarCarrito();
+          actualizarBadge();
+          renderizarCarrito();
+        }
+      }, 1000);
+    }
+
+    async function agregarAlCarritoDesdeCard(card) {
+      const piezas = obtenerPiezas(card);
+      let pieza = '';
+      let precio = '';
+      if (piezas) {
+        const selectedPieza = card.querySelector('.pieza-btn.selected');
+        if (!selectedPieza) { mostrarValidacion(card, 'Selecciona una pieza primero'); return; }
+        pieza = selectedPieza.textContent.trim();
+        precio = selectedPieza.dataset.precio || '';
+      } else {
+        precio = extraerPrecio(card);
+      }
+      const selectedTalla = card.querySelector('.talla-btn.selected');
+      if (!selectedTalla) { mostrarValidacion(card, 'Selecciona una talla primero'); return; }
+
+      const activeSwatch = card.querySelector('.swatch.active');
+      const color = activeSwatch ? activeSwatch.textContent.trim() : '';
+      const talla = selectedTalla.textContent.trim();
+      const codigo = card.dataset.code || '';
+      const existing = carrito.find(i => i.codigo === codigo && i.talla === talla && i.color === color && i.pieza === pieza);
+
+      const btn = card.querySelector('.btn-agregar');
+      const origText = btn ? btn.textContent : '';
+
+      if (GAS_URL !== 'REEMPLAZAR_CON_URL_DEL_GAS_AQUI' && !existing) {
+        if (btn) { btn.textContent = '...'; btn.disabled = true; }
+        const reservaId = `${codigo}-${talla}-${color}-${pieza}-${Date.now()}-${Math.random().toString(36).substr(2,6)}`;
+        const data = await gasCall({ action: 'reservar', reservaId, sessionId: SESSION_ID, codigo, color, pieza, talla, cantidad: 1 });
+        if (btn) { btn.disabled = false; }
+
+        if (data && !data.ok) {
+          const msgErr = data.stockDisponible === 0 ? 'Stock agotado' : (data.error || 'No disponible');
+          mostrarValidacion(card, msgErr);
+          cargarInventario();
+          if (btn) btn.textContent = origText;
+          return;
+        }
+
+        const productImg = card.querySelector('.product-img');
+        carrito.push({
+          id: Date.now() + Math.random(),
+          producto: card.dataset.product || 'Producto',
+          codigo, color, pieza, talla, precio,
+          img: productImg ? productImg.src : '',
+          cantidad: 1,
+          reservaId: data ? reservaId : undefined,
+          reservaExpira: data
+            ? (data.expiresAt || new Date(Date.now() + RESERVA_DURACION_MS).toISOString())
+            : new Date(Date.now() + RESERVA_DURACION_MS).toISOString(),
+          reservaConfirmada: false,
+        });
+      } else if (existing) {
+        existing.cantidad = (existing.cantidad || 1) + 1;
+      } else {
+        const productImg = card.querySelector('.product-img');
+        carrito.push({
+          id: Date.now() + Math.random(),
+          producto: card.dataset.product || 'Producto',
+          codigo, color, pieza, talla, precio,
+          img: productImg ? productImg.src : '',
+          cantidad: 1,
+        });
+      }
+
+      guardarCarrito();
+      actualizarBadge();
+      descontarStockLocal(card, pieza, talla);
+      mostrarToast(card.dataset.product || 'Producto');
+      iniciarCountdownsCarrito();
+      resetearTarjeta(card);
+      if (btn) {
+        btn.textContent = '¡Añadido!';
+        btn.style.background = '#0f5c47';
+        setTimeout(() => { btn.textContent = origText; btn.style.background = ''; }, 900);
+      }
+    }
+
+    function cambiarCantidad(id, delta) {
+      const item = carrito.find(i => i.id === id);
+      if (!item) return;
+      item.cantidad = (item.cantidad || 1) + delta;
+      if (item.cantidad <= 0) {
+        liberarReserva(item.reservaId);
+        carrito = carrito.filter(i => i.id !== id);
+      }
+      guardarCarrito();
+      actualizarBadge();
+      renderizarCarrito();
+    }
+
+    function eliminarDelCarrito(id) {
+      const item = carrito.find(i => i.id === id);
+      if (item) liberarReserva(item.reservaId);
+      carrito = carrito.filter(i => i.id !== id);
+      guardarCarrito();
+      actualizarBadge();
+      renderizarCarrito();
+    }
+
+    function renderizarCarrito() {
+      const lista = document.getElementById('cart-items');
+      const vacio = document.getElementById('cart-empty');
+      const footer = document.getElementById('cart-footer');
+
+      if (carrito.length === 0) {
+        lista.innerHTML = '';
+        vacio.classList.remove('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+      vacio.classList.add('hidden');
+      footer.classList.remove('hidden');
+
+      lista.innerHTML = carrito.map(item => {
+        const qty = item.cantidad || 1;
+        const thumb = item.img
+          ? `<img src="${item.img}" alt="" style="width:52px;height:64px;object-fit:cover;border-radius:10px;flex-shrink:0;">`
+          : `<div style="width:52px;height:64px;background:#f3f4f6;border-radius:10px;flex-shrink:0;"></div>`;
+        return `
+        <div class="cart-item-row">
+          ${thumb}
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-gray-900 truncate">${item.producto}</p>
+            <p class="text-xs text-gray-500 mt-0.5">
+              Cód. <span class="font-mono">${item.codigo}</span>
+              ${item.color ? ' · <strong>' + item.color + '</strong>' : ''}
+              ${item.pieza ? ' · ' + item.pieza : ''}
+              · Talla <strong>${item.talla}</strong>
+            </p>
+            ${item.precio ? `<p class="text-xs text-[#1A7A5E] font-bold mt-0.5">${item.precio}</p>` : ''}
+            ${item.reservaExpira && !item.reservaConfirmada ? `<p class="reserva-countdown" data-itemid="${item.id}" data-expira="${new Date(item.reservaExpira).getTime()}" style="font-size:10px;font-weight:600;color:#d97706;margin-top:3px;">⏱ Reservado por --:--</p>` : ''}
+          </div>
+          <div class="flex flex-col items-end gap-1.5 flex-shrink-0 ml-2">
+            <div class="qty-controls">
+              <button onclick="cambiarCantidad(${item.id}, -1)" class="qty-btn">−</button>
+              <span class="text-xs font-black w-5 text-center">${qty}</span>
+              <button onclick="cambiarCantidad(${item.id}, 1)" class="qty-btn">+</button>
+            </div>
+            <button onclick="eliminarDelCarrito(${item.id})" class="text-[9px] text-gray-300 hover:text-red-400 transition-colors">Quitar</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      const totalPrendas = carrito.reduce((s, i) => s + (i.cantidad || 1), 0);
+      document.getElementById('cart-count-label').textContent =
+        totalPrendas === 1 ? '1 prenda' : totalPrendas + ' prendas';
+
+      const total = calcularTotal();
+      const totalEl = document.getElementById('cart-total');
+      if (totalEl) totalEl.textContent = total > 0 ? 'Bs. ' + total : '—';
+
+      iniciarCountdownsCarrito();
+    }
+
+    function abrirCarrito() {
+      renderizarCarrito();
+      document.getElementById('cart-overlay').classList.add('open');
+      document.getElementById('cart-drawer').classList.add('open');
+      const vp = document.getElementById('ver-pedido-btn');
+      vp.style.opacity = '0';
+      vp.style.pointerEvents = 'none';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarCarrito() {
+      document.getElementById('cart-overlay').classList.remove('open');
+      document.getElementById('cart-drawer').classList.remove('open');
+      document.body.style.overflow = '';
+      const total = carrito.reduce((s, i) => s + (i.cantidad || 1), 0);
+      const vp = document.getElementById('ver-pedido-btn');
+      if (total > 0) {
+        vp.style.opacity = '';
+        vp.style.pointerEvents = '';
+      }
+    }
+
+    async function realizarOrden() {
+      if (carrito.length === 0) return;
+      // Confirmar todas las reservas pendientes (no se restaurará el stock)
+      const porConfirmar = carrito.filter(i => i.reservaId && !i.reservaConfirmada);
+      for (const item of porConfirmar) {
+        await gasCall({ action: 'confirmar', reservaId: item.reservaId }).catch(() => {});
+        item.reservaConfirmada = true;
+      }
+      if (porConfirmar.length) guardarCarrito();
+
+      const lineas = carrito.map(item => {
+        const qty = item.cantidad || 1;
+        const qtyStr = qty > 1 ? ` x${qty}` : '';
+        const piezaStr = item.pieza ? ` | ${item.pieza}` : '';
+        const precioStr = item.precio ? ` (${item.precio})` : '';
+        return `- ${item.codigo} ${item.producto}${qtyStr} | Color: ${item.color || '—'}${piezaStr} | Talla: ${item.talla}${precioStr}`;
+      });
+      const total = calcularTotal();
+      const totalStr = total > 0 ? `\n\nTotal estimado: Bs. ${total}` : '';
+      const msg = `🛍️ Nuevo Pedido - Luxury Fitness Bolivia\n\n${lineas.join('\n')}${totalStr}\n\n¿Están disponibles? ¡Gracias!`;
+      window.open(`https://wa.me/59178223685?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Liberar reservas si la clienta cierra o recarga la página
+    window.addEventListener('beforeunload', () => {
+      if (GAS_URL === 'REEMPLAZAR_CON_URL_DEL_GAS_AQUI') return;
+      if (!carrito.some(i => i.reservaId && !i.reservaConfirmada)) return;
+      const url = `${GAS_URL}?action=liberarSesion&sessionId=${encodeURIComponent(SESSION_ID)}`;
+      // fetch keepalive sigue redirects (sendBeacon no lo hace) — crítico para GAS
+      try { fetch(url, { method: 'POST', keepalive: true }); } catch { navigator.sendBeacon(url, ''); }
+    });
+
+    // Inicializar badge al cargar
+    actualizarBadge();
+    iniciarCountdownsCarrito();
+
+    // Inyectar selector de pieza (cuando aplica) y botón Agregar en cada panel
+    document.querySelectorAll('.product-card .size-selector').forEach(panel => {
+      if (panel.querySelector('.btn-agregar')) return;
+      const card = panel.closest('.product-card');
+      const piezas = obtenerPiezas(card);
+      const label = panel.querySelector('p');
+      if (piezas) {
+        const piezaLabel = document.createElement('p');
+        piezaLabel.className = 'text-[9px] font-black uppercase tracking-widest text-gray-400 mb-1';
+        piezaLabel.textContent = 'ELIGE PRENDA';
+        const piezaRow = document.createElement('div');
+        piezaRow.className = 'pieza-row flex gap-1 flex-wrap mb-1';
+        piezas.forEach(p => {
+          const piezaItem = document.createElement('div');
+          piezaItem.className = 'pieza-item flex flex-col items-center';
+          const pbtn = document.createElement('button');
+          pbtn.className = 'pieza-btn text-[10px] font-semibold border border-gray-200 rounded-md px-2.5 py-1 hover:bg-black hover:text-white hover:border-black transition-colors';
+          pbtn.textContent = p.nombre;
+          pbtn.dataset.precio = p.precio;
+          pbtn.addEventListener('click', () => seleccionarPieza(pbtn));
+          const stockLbl = document.createElement('span');
+          stockLbl.className = 'pieza-stock-lbl text-[8px] font-bold text-center leading-none mt-0.5';
+          piezaItem.appendChild(pbtn);
+          piezaItem.appendChild(stockLbl);
+          piezaRow.appendChild(piezaItem);
+        });
+        const tallaDiv = panel.querySelector('.flex.gap-1');
+        const tallaLabel = document.createElement('p');
+        tallaLabel.className = 'text-[9px] font-black uppercase tracking-widest text-gray-400 mb-1 mt-1';
+        tallaLabel.textContent = 'ELIGE TALLA';
+        panel.insertBefore(piezaLabel, tallaDiv);
+        panel.insertBefore(piezaRow, tallaDiv);
+        panel.insertBefore(tallaLabel, tallaDiv);
+      } else {
+        const tallaDiv = panel.querySelector('.flex.gap-1');
+        const tallaLabel = document.createElement('p');
+        tallaLabel.className = 'text-[9px] font-black uppercase tracking-widest text-gray-400 mb-1';
+        tallaLabel.textContent = 'ELIGE TALLA';
+        panel.insertBefore(tallaLabel, tallaDiv);
+      }
+      const btn = document.createElement('button');
+      btn.className = 'btn-agregar';
+      btn.textContent = '+ Agregar al carrito';
+      btn.addEventListener('click', () => agregarAlCarritoDesdeCard(btn.closest('.product-card')));
+      panel.appendChild(btn);
+    });
+
+    // ── RESEÑAS ──────────────────────────────────────────────────────────
+    // ⚠️ Pasos para activar:
+    //   1. Crear hoja "Reseñas" en el mismo Google Sheets (columnas: Tipo, Fuente, URL, Nombre, Texto, Activo)
+    //   2. Abrir esa hoja → copiar el número al final de la URL: ...edit#gid=XXXXXXX
+    //   3. Reemplazar el valor de RESENAS_GID con ese número
+    const RESENAS_GID = '0'; // ← Reemplazar con el gid real de la hoja Reseñas
+    const RESENAS_URL = SHEET_CSV_URL.replace(/gid=\d+/, 'gid=' + RESENAS_GID);
+
+    let _resenas = [];
+    let _resenaActual = 0;
+    let _resenasObserver = null;
+
+    function extractDriveId(url) {
+      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : null;
+    }
+
+    function parsearResenas(texto) {
+      const lineas = texto.trim().split(/\r?\n/).filter(l => l.replace(/,/g, '').trim() !== '');
+      if (lineas.length < 2) return [];
+      const encabezados = parsearFila(lineas[0]);
+      const rows = [];
+      for (let i = 1; i < lineas.length; i++) {
+        const valores = parsearFila(lineas[i]);
+        const fila = {};
+        encabezados.forEach((h, idx) => { fila[h.trim()] = (valores[idx] || '').trim(); });
+        if (fila.Activo === 'TRUE') rows.push(fila);
+      }
+      return rows;
+    }
+
+    function buildMediaHtml(r) {
+      const tipo = (r.Tipo || '').toLowerCase();
+      const fuente = (r.Fuente || '').toLowerCase();
+      const url = r.URL || '';
+
+      if (tipo === 'foto') {
+        if (fuente === 'drive') {
+          const id = extractDriveId(url);
+          const src = id ? `https://drive.google.com/thumbnail?id=${id}&sz=w600` : url;
+          return `<img src="${src}" alt="${r.Nombre || ''}" loading="lazy">`;
+        }
+        return `<img src="${url}" alt="${r.Nombre || ''}" loading="lazy">`;
+      }
+
+      if (tipo === 'video') {
+        if (fuente === 'drive') {
+          const id = extractDriveId(url);
+          const src = id ? `https://drive.google.com/file/d/${id}/preview` : url;
+          return `<iframe src="${src}" frameborder="0" allow="autoplay" allowfullscreen></iframe>`;
+        }
+        // Instagram / TikTok → tarjeta con enlace
+        const isIG = fuente === 'instagram';
+        const logoSvg = isIG
+          ? `<svg style="width:36px;height:36px;opacity:.9;" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`
+          : `<svg style="width:36px;height:36px;opacity:.9;" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.67a8.18 8.18 0 004.79 1.53V6.76a4.85 4.85 0 01-1.02-.07z"/></svg>`;
+        const label = isIG ? 'Ver en Instagram' : 'Ver en TikTok';
+        const bg = isIG ? 'linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)' : '#010101';
+        return `<a href="${url}" target="_blank" rel="noopener"
+          style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;background:${bg};color:white;text-decoration:none;border-radius:16px;">
+          ${logoSvg}
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85;">${label}</span>
+          <svg style="width:14px;height:14px;opacity:.5;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>`;
+      }
+      return '';
+    }
+
+    function actualizarDotsResenas(i) {
+      _resenaActual = i;
+      document.querySelectorAll('.resena-dot').forEach((d, idx) => {
+        const activo = idx === i;
+        d.classList.toggle('active', activo);
+        d.style.width = activo ? '20px' : '6px';
+      });
+    }
+
+    function irAResena(i) {
+      const track = document.getElementById('resenas-track');
+      const cards = track.querySelectorAll('.resena-card');
+      if (!cards[i]) return;
+      track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    }
+
+    function renderizarResenas(resenas) {
+      const section = document.getElementById('resenas-section');
+      const track = document.getElementById('resenas-track');
+      const dotsEl = document.getElementById('resenas-dots');
+      if (!section || !track) return;
+
+      if (resenas.length === 0) { section.style.display = 'none'; return; }
+      section.style.display = '';
+
+      track.innerHTML = resenas.map((r, i) => {
+        const media = buildMediaHtml(r);
+        const footer = (r.Nombre || r.Texto) ? `
+          <div style="padding:10px 2px 0;">
+            ${r.Nombre ? `<p style="font-size:13px;font-weight:700;color:#111;margin:0 0 3px;">${r.Nombre}</p>` : ''}
+            ${r.Texto ? `<p style="font-size:12px;color:#6b7280;line-height:1.5;margin:0;">"${r.Texto}"</p>` : ''}
+          </div>` : '';
+        return `<div class="resena-card" data-index="${i}"><div class="resena-media">${media}</div>${footer}</div>`;
+      }).join('');
+
+      dotsEl.innerHTML = resenas.map((_, i) =>
+        `<button class="resena-dot${i === 0 ? ' active' : ''}" style="width:${i === 0 ? '20px' : '6px'};" onclick="irAResena(${i})"></button>`
+      ).join('');
+
+      if (_resenasObserver) _resenasObserver.disconnect();
+      _resenasObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.intersectionRatio >= 0.5) actualizarDotsResenas(parseInt(e.target.dataset.index));
+        });
+      }, { root: track, threshold: 0.5 });
+      track.querySelectorAll('.resena-card').forEach(c => _resenasObserver.observe(c));
+    }
+
+    document.getElementById('resenas-prev')?.addEventListener('click', () => irAResena(Math.max(0, _resenaActual - 1)));
+    document.getElementById('resenas-next')?.addEventListener('click', () => irAResena(Math.min(_resenas.length - 1, _resenaActual + 1)));
+
+    async function cargarResenas() {
+      if (RESENAS_GID === '0') return; // Placeholder — GID aún no configurado
+      try {
+        const resp = await fetch(RESENAS_URL, { cache: 'no-cache' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const resenas = parsearResenas(await resp.text());
+        if (JSON.stringify(resenas) !== JSON.stringify(_resenas)) {
+          _resenas = resenas;
+          renderizarResenas(resenas);
+        }
+      } catch (err) {
+        console.warn('[Reseñas] No se pudo cargar:', err.message);
+      }
+    }
+
+    cargarResenas();
+
+    // Scroll to top
+    const scrollBtn = document.getElementById('scroll-top-btn');
+    window.addEventListener('scroll', function () {
+      scrollBtn.classList.toggle('opacity-0', window.scrollY < 400);
+      scrollBtn.classList.toggle('pointer-events-none', window.scrollY < 400);
+    });
+    scrollBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+
+</html>
